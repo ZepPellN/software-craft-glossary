@@ -5,8 +5,18 @@ This glossary is a synthesis, not a copy of one source. Entries are written in o
 ## Seed source
 
 - Vineer Pasam, public X post illustrating Lauren/@poteto’s “12 words that change how you build software”: <https://x.com/vineerpasam/status/2128435023389081741>
+- Noah Zixin Zhang (`Learnmore-smart`), upstream `software-craft-glossary` repository establishing the 6-part entry template, validation script, and 435-term foundation: <https://github.com/Learnmore-smart/software-craft-glossary>
 
-The post seeded the initial twelve-term set. The repository does not reproduce the source cards' full text or artwork.
+## Fork curation & expansion influences
+
+This maintained fork cross-checked and synthesized additional high-leverage vocabulary gaps from four community craft glossaries (written in original 6-part definitions with a bilingual Chinese lookup index in `references/zh-index.md`):
+
+- `@ziwenxu_` — game development, feel, netcode, and real-time rendering vocabulary: <https://x.com/ziwenxu_/status/2129076297951322265>
+- `@JaceSpidoodle` — Chinese UI/UX, pointer mechanics, deep HCI, typography, and AI interaction vocabulary: <https://x.com/JaceSpidoodle/status/2129396769113112592>
+- `@chris_bgp` — UI design, colour systems, surface depth, responsive layout, and polish vocabulary: <https://x.com/chris_bgp/status/2129467125962027048>
+- `@chenchengpro` — 57 product-engineering words spanning perceived speed, navigation, trust, and product judgment: <https://x.com/chenchengpro/status/2128692083011789077>
+
+The repository does not reproduce source posts verbatim; every entry is written in original, operational language.
 
 ## Broader conceptual influences
 

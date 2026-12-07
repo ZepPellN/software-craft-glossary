@@ -155,3 +155,45 @@ Concepts for making interaction available across bodies, senses, devices, attent
 **Verify.** Test with sound off, long lines, overlapping speakers, fast dialogue, small screens, bright scenes, and user-configured caption sizes.
 
 **Adjacent.** Readable text at distance, color independence, localization, safe area / overscan.
+
+### Focus management and focus traps
+
+**Meaning.** Deliberately moving keyboard focus when UI context changes (opening a modal, closing a drawer, deleting a list item) and trapping Tab focus strictly inside active modal dialogs until dismissed.
+
+**Use.** Modals, drawers, popovers, command palettes, multi-step wizards, and dynamic lists where items can be added or deleted.
+
+**Ask.** When a modal opens, does Tab wander invisibly behind the backdrop—and when it closes, does focus return to the exact trigger button?
+
+**Moves.** Move focus into the dialog on open, loop `Tab`/`Shift+Tab` within its focusable elements while open, support `Escape` to dismiss, and restore focus to the triggering element (or next surviving list item) on close.
+
+**Verify.** Complete an entire open → interact → close flow using only `Tab`, `Shift+Tab`, `Enter`, and `Escape` with no mouse; focus must never get lost or stuck.
+
+**Adjacent.** Keyboard operability, focus visibility, overlays and scrims, accessible name.
+
+### Situational impairment
+
+**Meaning.** Temporary or environmental constraints—bright sunlight glare, holding a coffee with one hand, noisy commute, cracked screen, slow train network, or tired late-night eyes—that limit a user just like permanent disabilities do.
+
+**Use.** Mobile ergonomics, contrast and legibility audits, dark modes, captions, touch target sizing, and offline-tolerant workflows.
+
+**Ask.** Does this interface still work cleanly one-handed on a bright street, muted in public, or on a flaky connection?
+
+**Moves.** Design for high contrast, generous touch targets in the thumb zone, captions/transcripts for audio, keyboard and voice alternatives, and resilient offline/low-bandwidth states—improvements that help everyone.
+
+**Verify.** Test core flows under realistic constraints: dimmed or bright screen, sound muted, one hand only, and throttled network.
+
+**Adjacent.** Accessibility, thumb zone, readable text at distance (legibility), graceful degradation.
+
+### Dynamic type and text expansion
+
+**Meaning.** Supporting user-scaled system font sizes (up to 200%) and 30–50% longer translated strings without clipping labels, overlapping controls, or breaking layouts.
+
+**Use.** Responsive web and mobile apps, multi-language/localized products, compact toolbars, badges, and buttons.
+
+**Ask.** If the user bumps font size to 150% or switches from English to German or Chinese, do buttons overflow, wrap awkwardly, or truncate critical meaning?
+
+**Moves.** Use relative units (`rem`/`em`) for typography and container sizing, avoid fixed pixel heights on text-bearing controls, allow graceful wrapping in toolbars/cards, and test with pseudolocalization (+40% length).
+
+**Verify.** Test the UI at 200% browser text zoom and with 40% longer button/heading strings; zero text should overlap or clip unreadably.
+
+**Adjacent.** Zoom and reflow, localization, optical sizing, layout shift.

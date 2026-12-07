@@ -3,7 +3,7 @@
 
   <br />
 
-  <img src="https://img.shields.io/badge/terms-435-38e1c6?style=for-the-badge&labelColor=081122" alt="435 terms" />
+  <img src="https://img.shields.io/badge/terms-487-38e1c6?style=for-the-badge&labelColor=081122" alt="487 terms" />
   <img src="https://img.shields.io/badge/format-agent%20skill-8c75ff?style=for-the-badge&labelColor=081122" alt="Agent skill format" />
   <img src="https://img.shields.io/badge/license-MIT-5fd8ff?style=for-the-badge&labelColor=081122" alt="MIT license" />
 
@@ -18,7 +18,7 @@
 
 **Software Craft Glossary** is both:
 
-1. a human-readable lexicon of **435 named software-craft and game-dev concepts**, and
+1. a human-readable lexicon of **487 named software-craft and game-dev concepts**, and
 2. an installable agent skill that helps AI coding assistants choose the right concept at the right moment.
 
 It starts from twelve ideas popularized in a public X post — coyote time, hitstop, optimistic UI, linearizability, and friends — then expands into a broad working vocabulary across UX, interaction feel, copy clarity, visual consistency, accessibility, resilience, distributed systems, real-time multiplayer/netcode, verification, performance, measurement, product judgment, product evolution, game craft, audio, and real-time graphics/rendering.
@@ -44,8 +44,10 @@ The point is not jargon. The point is compression: a good name lets a team see a
 | Async UX | [`terms/ux/async-states-and-feedback.md`](terms/ux/async-states-and-feedback.md) | loading, optimism, rollback, stale data, loading masking |
 | Layout stability | [`terms/ux/layout-stability.md`](terms/ux/layout-stability.md) | CLS, content jumping, reserved space, font/hydration shifts |
 | Visual consistency | [`terms/ux/visual-consistency-and-density.md`](terms/ux/visual-consistency-and-density.md) | hierarchy, tokens, Gestalt grouping, density, safe areas |
-| Copy clarity | [`terms/ux/copy-and-content-clarity.md`](terms/ux/copy-and-content-clarity.md) | microcopy, labels, action language, localization |
-| Accessibility | [`terms/ux/accessibility-and-inclusion.md`](terms/ux/accessibility-and-inclusion.md) | keyboard, controller navigation, remapping, legibility, captions |
+| Typography, colour & surface | [`terms/ux/typography-colour-and-surface.md`](terms/ux/typography-colour-and-surface.md) | type scale, measure, OKLCH colour, dark elevation, shadows, scrims, container queries |
+| Copy clarity | [`terms/ux/copy-and-content-clarity.md`](terms/ux/copy-and-content-clarity.md) | microcopy, labels, label vs placeholder, voice and tone, localization |
+| Accessibility | [`terms/ux/accessibility-and-inclusion.md`](terms/ux/accessibility-and-inclusion.md) | keyboard, focus traps, situational impairment, dynamic type, captions |
+| AI interaction & agency | [`terms/ux/ai-interaction-and-agency.md`](terms/ux/ai-interaction-and-agency.md) | mixed-initiative UX, adjustable autonomy, trust calibration |
 
 ### Resilience, systems, and multiplayer
 
@@ -91,7 +93,7 @@ The point is not jargon. The point is compression: a good name lets a team see a
 | Geometry & deformation | [`terms/graphics/geometry-transparency-and-deformation.md`](terms/graphics/geometry-transparency-and-deformation.md) | meshlets, transparency, hair, cloth, skinning, silhouettes |
 | Nature & terrain | [`terms/graphics/nature-foliage-and-terrain.md`](terms/graphics/nature-foliage-and-terrain.md) | foliage, wind, biomes, terrain blending, erosion |
 
-The compact index is in [`terms/README.md`](terms/README.md).
+The compact index is in [`terms/README.md`](terms/README.md). A bilingual Chinese-to-English quick lookup index is in [`references/zh-index.md`](references/zh-index.md).
 
 ## Use it as an agent skill
 

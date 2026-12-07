@@ -33,8 +33,10 @@ Use this skill as a vocabulary-driven design and review lens. The goal is not to
 | Loading, server round-trips, optimistic updates, stale data, rollback | `terms/ux/async-states-and-feedback.md` |
 | Content jumping, CLS, reserved space, font/hydration shifts | `terms/ux/layout-stability.md` |
 | Visual hierarchy, tokens, alignment, density, grouping, safe areas | `terms/ux/visual-consistency-and-density.md` |
-| Microcopy, action labels, content ordering, localization | `terms/ux/copy-and-content-clarity.md` |
-| Keyboard, screen readers, controller navigation, legibility, remapping, captions | `terms/ux/accessibility-and-inclusion.md` |
+| Type scale, measure, kerning, OKLCH colour, dark elevation, shadows, scrims, responsive craft | `terms/ux/typography-colour-and-surface.md` |
+| Microcopy, action labels, content ordering, localization, voice and tone | `terms/ux/copy-and-content-clarity.md` |
+| Keyboard, screen readers, focus traps, situational impairment, dynamic type, captions | `terms/ux/accessibility-and-inclusion.md` |
+| Human-AI collaboration, mixed-initiative UX, adjustable autonomy, trust calibration | `terms/ux/ai-interaction-and-agency.md` |
 
 ### Resilience, systems, and multiplayer
 
@@ -80,7 +82,7 @@ Use this skill as a vocabulary-driven design and review lens. The goal is not to
 | Meshlets, transparency, hair, cloth, skinning, silhouette detail | `terms/graphics/geometry-transparency-and-deformation.md` |
 | Foliage, wind, scattering, biomes, terrain blending, erosion | `terms/graphics/nature-foliage-and-terrain.md` |
 
-The master index is `terms/README.md`.
+The master index is `terms/README.md`. For Chinese prompts or bilingual term lookup, consult `references/zh-index.md` first to map Chinese terms to the exact English entry and section file.
 
 ## How to answer with this skill
 

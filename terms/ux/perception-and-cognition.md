@@ -171,3 +171,142 @@ Concepts for how users experience speed, effort, meaning, and control.
 
 **Adjacent.** Response time limits, perceived latency, prefetch on intent, optimistic UI.
 
+### Gulf of execution and gulf of evaluation
+
+**Meaning.** The gulf of execution is the gap between what a user intends to do and the actions the interface makes available; the gulf of evaluation is the gap between what the system actually did and how easily the user can perceive and interpret that new state.
+
+**Use.** Diagnosing confusing workflows, complex forms, async background jobs, CLI tools, and agentic systems where users hesitate before acting or cannot tell whether an action worked.
+
+**Ask.** Is the user stuck figuring out *how* to express their goal (execution), or stuck figuring out *what just happened* after they acted (evaluation)?
+
+**Moves.** Bridge execution with clear affordances, verb-first actions, and natural mappings; bridge evaluation with immediate visible state changes, concrete feedback, and unambiguous success/error indicators.
+
+**Verify.** Watch first-time users attempt a core task without hints and log whether hesitation happens before the click (execution) or after the click (evaluation).
+
+**Adjacent.** Affordance, signifier, visibility of system status, mental model.
+
+### Mode error
+
+**Meaning.** Performing an action that would be right in one system mode while the interface is silently in a different mode, producing an unexpected or destructive result.
+
+**Use.** Modal editors, Caps Lock / Vim-like shortcuts, edit-vs-view states, drawing tools, staging-vs-production consoles, and AI dry-run vs live-execute modes.
+
+**Ask.** Can the user accidentally trigger the wrong behavior because the active mode looks nearly identical to the default mode?
+
+**Moves.** Eliminate unnecessary modes first; where modes are essential, make them unmistakable (persistent visual/environmental cues), prefer quasi-modes (hold-to-engage) for brief states, and auto-return to safe defaults after completion.
+
+**Verify.** Interrupt a user mid-task for 10 seconds and ask them which mode is active from the screen alone; if they have to guess, the mode indicator is too weak.
+
+**Adjacent.** Poka-yoke, visibility of system status, destructive action protection, adjustable autonomy.
+
+### Natural mapping
+
+**Meaning.** Aligning the spatial layout, direction, or grouping of controls directly with the physical or conceptual arrangement of the things they affect so the relationship needs no memorized labels.
+
+**Use.** Multi-pane splitters, media controls, spatial sliders, directional navigation, hardware/IoT dashboards, and layout editors.
+
+**Ask.** Does the user have to read legends or test buttons by trial and error to discover which control maps to which target?
+
+**Moves.** Place controls physically adjacent to the object they modify, match directional controls to movement axes, and align slider/toggle directions with cultural conventions (left-to-right or bottom-to-top for increase).
+
+**Verify.** Remove helper text temporarily and ask someone unfamiliar with the screen to predict what each control affects before clicking it.
+
+**Adjacent.** Direct manipulation, affordance, mental model, gulf of execution and gulf of evaluation.
+
+### Cognitive viscosity and premature commitment
+
+**Meaning.** Viscosity is high resistance to changing an earlier decision once work is underway; premature commitment forces users to make consequential choices before they have enough information to make them well.
+
+**Use.** Multi-step wizards, project setup flows, schema/config builders, taxonomy design, and agent planning prompts.
+
+**Ask.** Does the interface force users to pick rigid names, categories, or architectures upfront—and punish them with tedious rework if they want to change their mind later?
+
+**Moves.** Provide sensible defaults so users can start immediately, defer non-essential choices until relevant, make renaming/re-scoping cheap and atomic, and let users revise earlier steps without losing downstream work.
+
+**Verify.** Run a "change your mind halfway" test: alter an early choice mid-flow and count how many manual steps are required to recover.
+
+**Adjacent.** Sensible defaults, undo over confirm, progressive disclosure, pit of success.
+
+### Cognitive offloading
+
+**Meaning.** Externalizing memory, calculation, or tracking work onto the interface—through checklists, previews, saved state, inline diffs, and visible history—so the user's working memory stays free for judgment.
+
+**Use.** Multi-step workflows, code review tools, comparison views, financial/booking flows, and long reading or research surfaces.
+
+**Ask.** Is the user forced to remember numbers, IDs, or earlier selections across screens, or keep scratch notes outside the app?
+
+**Moves.** Keep relevant context visible beside the decision point, show live diffs/summaries before submission, persist drafts and progress automatically, and display concrete computed outcomes rather than raw inputs.
+
+**Verify.** Observe whether users copy values to a scratchpad, open duplicate tabs to compare, or flip back and forth between screens to recall prior inputs.
+
+**Adjacent.** Recognition over recall, cognitive load, Miller's law and Tesler's law, autosave.
+
+### Change blindness and inattentional blindness
+
+**Meaning.** Change blindness is failing to notice a visual change that occurs during a blink, transition, or out-of-focus moment; inattentional blindness is missing an obvious element right on screen because attention is locked on another task.
+
+**Use.** Live-updating dashboards, toast notifications, inline status updates, form validation errors, and background agent edits.
+
+**Ask.** If a status or value changes quietly outside the user's current focal point, will they actually notice it?
+
+**Moves.** Place feedback directly adjacent to the user's active focus (not a distant corner), use brief subtle motion or highlight pulses for state changes that matter, and avoid silent background mutations during navigation.
+
+**Verify.** Trigger an asynchronous update or validation error while a test user is focused on another region of the page and check whether they spot it within 2 seconds.
+
+**Adjacent.** Visibility of system status, impact frame, object constancy, Von Restorff effect (isolation effect).
+
+### Von Restorff effect (isolation effect)
+
+**Meaning.** When multiple similar items are presented together, the single item that visually differs from the rest is far more likely to be noticed and remembered.
+
+**Use.** Primary call-to-action buttons, recommended pricing tiers, critical alerts, active navigation states, and highlighting the one anomaly in a table.
+
+**Ask.** Are too many buttons and badges shouting for attention at once so nothing actually stands out?
+
+**Moves.** Reserve high-contrast accent fills and distinct styling strictly for the one primary action or key exception per view; keep competing elements visually quiet and uniform.
+
+**Verify.** Apply a squint test to the screen: only one primary focal point or deliberate exception should pop out immediately.
+
+**Adjacent.** Visual hierarchy, squint test, salience, semantic colour tokens and neutral ramps.
+
+### Aesthetic-usability effect
+
+**Meaning.** Users perceive visually refined, coherent interfaces as easier to use and are more forgiving of minor friction—though polish can also mask real usability flaws during casual review.
+
+**Use.** Product design reviews, early prototypes, user testing, and balancing craft polish against structural UX fixes.
+
+**Ask.** Is visual polish earning genuine trust and calm comprehension, or hiding broken workflows that fail under real task pressure?
+
+**Moves.** Invest in visual coherence (typography, alignment, spacing, contrast) to lower initial anxiety, while always pairing aesthetic reviews with task-completion usability tests so looks never substitute for working flows.
+
+**Verify.** Measure actual task success rates, error counts, and time-on-task alongside subjective impressions; never rely on "looks great" alone as proof of usability.
+
+**Adjacent.** Visual hierarchy, heuristic evaluation, squint test, paper cuts.
+
+### Miller's law and Tesler's law
+
+**Meaning.** Miller's law observes that human working memory holds only a small number of chunks at once (roughly 4–7), favoring clear chunking over flat walls of items; Tesler's law (conservation of complexity) states that every system has irreducible complexity that cannot be destroyed—only shifted between the user and the system.
+
+**Use.** Navigation menus, pricing/comparison tables, dense forms, settings panels, and deciding how much intelligence or automation the system should absorb.
+
+**Ask.** Are we overwhelming working memory with unchunked lists (Miller), or pretending to "simplify" the UI while pushing hidden configuration burden onto the user (Tesler)?
+
+**Moves.** Group dense choices into meaningful semantic chunks of 3–5 items, and absorb mechanical complexity into smart defaults, parsers, and automation instead of hiding required controls behind cryptic shortcuts.
+
+**Verify.** Inspect dense screens for ungrouped lists longer than 7 items, and check whether "minimalist" screens actually push extra manual work onto users.
+
+**Adjacent.** Cognitive load, Hick's law, progressive disclosure, cognitive offloading.
+
+### Goal gradient and Zeigarnik effects
+
+**Meaning.** The goal gradient effect observes that motivation accelerates as people get visibly closer to finishing a goal; the Zeigarnik effect observes that people remember and feel pulled to complete unfinished tasks more than completed ones.
+
+**Use.** Onboarding checklists, multi-step forms, reading/learning catch-up trackers, batch review queues, and setup wizards.
+
+**Ask.** Can the user see how close they are to done and resume unfinished progress effortlessly, or does a long list feel endless and demoralizing?
+
+**Moves.** Show concrete, honest progress indicators (such as `12 / 40` completed or remaining steps), break large chores into finite completable chapters, and save partial progress so returning feels like continuing rather than starting over.
+
+**Verify.** Compare completion rates and drop-off points with and without clear progress framing; ensure progress indicators never use fake pre-filled bars that erode trust.
+
+**Adjacent.** Visibility of system status, peak-end rule, core loop, state persistence.

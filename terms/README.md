@@ -1,6 +1,6 @@
 # Glossary index
 
-Read the smallest relevant file first. Entries are intentionally concise and practical. The glossary currently contains **435 terms across 33 section files**.
+Read the smallest relevant file first. Entries are intentionally concise and practical. The glossary currently contains **487 terms across 35 section files**. For Chinese-to-English lookup, see [`../references/zh-index.md`](../references/zh-index.md).
 
 ## UX and interface
 
@@ -13,8 +13,10 @@ Read the smallest relevant file first. Entries are intentionally concise and pra
 | [`ux/async-states-and-feedback.md`](ux/async-states-and-feedback.md) | Loading, optimistic updates, rollback, stale data | optimistic UI, skeleton screen, rollback, loading masking |
 | [`ux/layout-stability.md`](ux/layout-stability.md) | Layout shift, reserved space, font and hydration movement | CLS, scroll anchoring, hydration shift, late-injected UI |
 | [`ux/visual-consistency-and-density.md`](ux/visual-consistency-and-density.md) | Visual hierarchy, identity, tokens, alignment, typography, density | stable identity, design tokens, Gestalt principles, safe area / overscan |
-| [`ux/copy-and-content-clarity.md`](ux/copy-and-content-clarity.md) | Interface language, action labels, scanability, localization | microcopy, verb-first labels, front-loading, localization |
-| [`ux/accessibility-and-inclusion.md`](ux/accessibility-and-inclusion.md) | Inclusive interaction, controller navigation, legibility, captions | keyboard operability, reduced motion, input remapping, subtitles and captions |
+| [`ux/typography-colour-and-surface.md`](ux/typography-colour-and-surface.md) | Type scale, measure, OKLCH colour, depth, shadows, responsive craft | type scale, OKLCH, dark mode elevation, corner smoothing, container queries |
+| [`ux/copy-and-content-clarity.md`](ux/copy-and-content-clarity.md) | Interface language, action labels, scanability, voice and tone, localization | microcopy, verb-first labels, label vs placeholder, voice and tone |
+| [`ux/accessibility-and-inclusion.md`](ux/accessibility-and-inclusion.md) | Inclusive interaction, focus management, situational impairment, dynamic type | keyboard operability, focus traps, situational impairment, dynamic type |
+| [`ux/ai-interaction-and-agency.md`](ux/ai-interaction-and-agency.md) | Human-AI collaboration, initiative, autonomy boundaries, trust calibration | mixed-initiative interaction, adjustable autonomy, trust calibration |
 
 ## Resilience, systems, and multiplayer
 

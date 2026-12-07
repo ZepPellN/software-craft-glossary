@@ -115,3 +115,72 @@ Concepts for whether people can find, understand, and move toward what they need
 
 **Adjacent.** Keyboard-first interface, recognition over recall, progressive disclosure, escape hatch.
 
+### Faceted navigation
+
+**Meaning.** Filtering and narrowing a collection simultaneously along multiple independent attributes (facets such as source, date, category, status, or price) with live result counts.
+
+**Use.** Search results, catalogs, issue trackers, log viewers, knowledge bases, and large reading digests.
+
+**Ask.** Can users combine orthogonal filters and see how many items remain before clicking into dead-end zero-result views?
+
+**Moves.** Expose high-signal orthogonal facets with live counts, keep active filters visible and individually removable, and provide a one-click reset when filters yield zero matches.
+
+**Verify.** Test combining 3+ facets and clearing them in any order; verify URL/state sync and ensure empty states offer clear recovery actions.
+
+**Adjacent.** Information scent, information foraging, progressive disclosure, wayfinding.
+
+### Information foraging
+
+**Meaning.** The theory that users navigate information environments like foragers—continuously weighing expected information value against the interaction cost of following a link, scanning a list, or switching patches.
+
+**Use.** Knowledge hubs, search results, feeds, newsletters, documentation portals, and dashboard overviews.
+
+**Ask.** Does the interface give enough preview value on each card or section for users to decide rapidly whether to dive deeper or move to the next patch?
+
+**Moves.** Enrich overview surfaces with high-signal summaries, counts, and clear category boundaries so users can judge patch value before clicking; minimize dead-end clicks and pogo-sticking between list and detail pages.
+
+**Verify.** Measure pogo-sticking (opening a link and bouncing back immediately) and time-to-first-useful-find in realistic browsing tasks.
+
+**Adjacent.** Information scent, progressive disclosure, faceted navigation, master-detail.
+
+### Semantic distance
+
+**Meaning.** How closely the terms, categories, and structure of an interface match the mental vocabulary and domain concepts the user already holds.
+
+**Use.** Navigation labels, settings taxonomies, API/CLI naming, error messages, and onboarding copy.
+
+**Ask.** Does the user have to translate internal engineering jargon or org-chart names into their own task before they know where to click?
+
+**Moves.** Name routes, tabs, and actions in the user's task language rather than database tables or internal team names; test category labels with quick card-sorting or five-second recognition checks.
+
+**Verify.** Ask representative users where they expect to find 5 real tasks; high first-click accuracy indicates low semantic distance.
+
+**Adjacent.** Mental model, information scent, gulf of execution and gulf of evaluation, microcopy.
+
+### Scroll restoration and state persistence
+
+**Meaning.** Remembering a user's scroll position, open filters, draft inputs, and active tab across back-navigation, refreshes, and sessions so context is never silently wiped.
+
+**Use.** Feeds, search results, long-form readers, multi-tab workspaces, forms, and local-first tools.
+
+**Ask.** If the user clicks an item and presses Back—or accidentally refreshes the page—are they kicked back to the top with their filters and reading progress lost?
+
+**Moves.** Sync filter/view state to URL query parameters where shareable, persist reading progress and drafts to local storage, and restore exact scroll offsets on history back/forward navigation.
+
+**Verify.** Scroll deep into a filtered list, open a detail view, hit Back, and reload the page; position, filters, and unsaved progress should return intact.
+
+**Adjacent.** Deep linking, autosave, no lost work, scroll anchoring.
+
+### Master-detail
+
+**Meaning.** A split layout pairing a persistent list or outline (master) alongside the full view of the currently selected item (detail) so users can scan and inspect items rapidly without full-page context switches.
+
+**Use.** Email clients, issue trackers, documentation browsers, IDE file trees, settings consoles, and triage queues.
+
+**Ask.** Are users forced to bounce endlessly back and forth between an index page and detail pages when side-by-side browsing would cut navigation friction in half?
+
+**Moves.** Use master-detail on wide viewports with synchronized active selection and keyboard `j`/`k` traversal, and collapse gracefully into stacked navigation or a drawer on narrow mobile widths.
+
+**Verify.** Test rapid triage across 10 consecutive items on desktop and narrow viewports; check that selection state, scroll positions, and back behavior stay independent and predictable.
+
+**Adjacent.** Information foraging, wayfinding, container queries, keyboard-first interface.

@@ -85,3 +85,31 @@ Concepts for interface language, action labels, information ordering, and lettin
 **Verify.** Test long and short locales, right-to-left layouts, plural/cardinal edge cases, mixed-direction text, truncation, and locale-specific formats.
 
 **Adjacent.** Microcopy, front-loading, readable text at distance, accessibility.
+
+### Label vs placeholder
+
+**Meaning.** Keeping persistent external labels to identify what a field asks for, while reserving placeholder text strictly for optional format examples or hints that are safe to disappear once typing begins.
+
+**Use.** Forms, search inputs, settings screens, filters, and checkout or onboarding flows.
+
+**Ask.** Once a user starts typing—or autofill populates the form—can they still tell what each field means without deleting their input?
+
+**Moves.** Always pair inputs with a persistent visible `<label>` (or floating label that remains legible when filled), put critical constraints in visible helper text below the field, and use placeholders only for short examples.
+
+**Verify.** Fill every field in a form (including browser autofill) and review the filled screen; every input's purpose and format requirements must remain obvious.
+
+**Adjacent.** Microcopy, accessible name, validation timing, recognition over recall.
+
+### Voice and tone
+
+**Meaning.** Voice is a product's consistent personality across all surfaces, while tone adapts empathetically to the user's current situation (calm and direct during errors, celebratory on major milestones, concise in daily tools).
+
+**Use.** Error states, empty states, onboarding, notifications, documentation, and brand microcopy.
+
+**Ask.** Does a playful joke appear right when the user just lost work or hit a billing error, or does every message sound robotic and inconsistent across screens?
+
+**Moves.** Define 2–3 clear voice attributes, vary tone deliberately by emotional stakes (never crack jokes in error or destructive states), and write error copy that states what happened, why, and the concrete next step.
+
+**Verify.** Audit success, empty, loading, and failure messages side by side; confirm they feel written by the same team while matching the gravity of each moment.
+
+**Adjacent.** Microcopy, front-loading, error prevention and recovery, trust calibration.

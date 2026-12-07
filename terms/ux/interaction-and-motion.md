@@ -258,3 +258,128 @@ Concepts for making software feel direct, physical, responsive, and understandab
 
 **Adjacent.** Hitstop, impact frame, frequency-gated motion, peak-end rule.
 
+### Touch slop
+
+**Meaning.** The minimum pointer or finger movement distance (typically 4–10 px) required before a touch-down is promoted from a tap into a drag or scroll gesture.
+
+**Use.** Tappable cards inside scrollable lists, drag-to-reorder handles, sliders, canvases, and mobile touch controls.
+
+**Ask.** Does a slight natural finger wobble cancel taps, or does a drag start too sluggishly because the threshold is oversized?
+
+**Moves.** Require movement past a device-appropriate slop threshold before claiming a drag, and cancel the tap state cleanly once slop is crossed.
+
+**Verify.** Test tapping list items rapidly on a physical touchscreen while walking or using one thumb; taps should register cleanly without accidental drags.
+
+**Adjacent.** Gesture disambiguation, hysteresis, hit target size, coyote time.
+
+### Gesture disambiguation
+
+**Meaning.** Deciding cleanly which competing gesture owns a pointer sequence (for example vertical page scroll versus horizontal swipe-to-archive or canvas pan) once intent becomes unambiguous.
+
+**Use.** Swipeable list rows, horizontal carousels inside vertical feeds, drawers, map views, and multi-touch editors.
+
+**Ask.** Do diagonal swipes trigger both scrolling and swiping at once, or lock the wrong axis halfway through?
+
+**Moves.** Wait for movement past touch slop, compare dominant axis angle with a directional bias, lock ownership to one recognizer for the rest of the gesture, and cancel competing recognizers explicitly.
+
+**Verify.** Perform diagonal drags at 20°, 45°, and 70° across nested scrollable/swipeable containers; only one gesture should ever activate per touch sequence.
+
+**Adjacent.** Touch slop, pointer capture and pointer cancel, hysteresis, direct manipulation.
+
+### Pointer capture and pointer cancel
+
+**Meaning.** Pointer capture binds subsequent pointer events to the active control even if the cursor leaves its bounds during a drag, while pointer cancel cleanly aborts an in-flight interaction when the OS or another gesture takes over.
+
+**Use.** Range sliders, split-pane resizers, scrubbers, drag-and-drop, drawing canvases, and press-and-hold controls.
+
+**Ask.** Does dragging a slider break the instant the cursor drifts 2 px outside the track, or stay stuck in a "dragging" state after an alert or incoming call interrupts it?
+
+**Moves.** Call `setPointerCapture` on pointer down for continuous drag controls, always handle `pointercancel` and `lostpointercapture` to roll back transient state, and release capture on completion.
+
+**Verify.** Drag a slider outside the browser window and trigger an OS interruption or tab switch mid-drag; the control must track smoothly and never leave stuck hover/active states.
+
+**Adjacent.** Gesture disambiguation, direct manipulation, interruptibility, complete state coverage.
+
+### Hover intent
+
+**Meaning.** Distinguishing deliberate resting or directional approach toward a hover target from brief accidental pointer pass-through on the way to another element.
+
+**Use.** Mega-menus, nested flyout submenus, rich preview popovers, and hover-triggered tooltips.
+
+**Ask.** Do popovers flash violently as the mouse crosses the screen, or collapse the moment a user moves diagonally toward an open submenu?
+
+**Moves.** Apply a short entry delay or low-velocity check before opening hover panels, and use a directional safe-triangle (aim cone) or short exit grace window so diagonal travel into a submenu stays open.
+
+**Verify.** Sweep the cursor quickly across a nav bar and move diagonally from a parent menu item to the bottom corner of its flyout; neither flicker nor premature collapse should occur.
+
+**Adjacent.** Hysteresis, steering law, coyote time, debounce.
+
+### Spring physics
+
+**Meaning.** Driving UI motion from physical spring parameters (stiffness, damping, mass, and initial velocity) instead of fixed-duration cubic-bezier timelines.
+
+**Use.** Gesture-driven drawers, sheets, drag release, layout re-ordering, toggle snaps, and retargetable interface transitions.
+
+**Ask.** Does motion feel robotic or abruptly restart when interrupted because it was bound to a fixed millisecond easing curve?
+
+**Moves.** Prefer damped spring solvers (underdamped only for subtle playful accents, critically damped for utility surfaces) that accept live pointer velocity on release and retarget smoothly mid-flight.
+
+**Verify.** Interrupt animations repeatedly at different speeds and check that acceleration and velocity stay continuous with zero snap-backs.
+
+**Adjacent.** Velocity handoff, interruptibility, momentum projection, ease-out versus ease-in.
+
+### Object constancy
+
+**Meaning.** Preserving the visual identity of an element across state, sort, filter, or layout changes so users can track where items went instead of re-reading the entire screen.
+
+**Use.** Sorting tables, filtering cards, expanding list items into detail views, animated charts, and drag-and-drop lists.
+
+**Ask.** When the user changes a filter or sort order, do rows abruptly teleport so they lose track of the item they were looking at?
+
+**Moves.** Bind transitions to stable item IDs, animate positions across re-ordering where counts are small enough to follow, and keep key anchors (like selected rows) visibly tracked.
+
+**Verify.** Toggle sort order or add/remove an item in the middle of a list; a viewer should be able to follow one specific item effortlessly without losing it.
+
+**Adjacent.** Stable identity, shared element transitions, spatial continuity, change blindness and inattentional blindness.
+
+### Scroll snapping
+
+**Meaning.** Gently settling a scrollable container onto defined item or section alignment points after the user releases a scroll gesture, without fighting active scrolling.
+
+**Use.** Image carousels, onboarding slides, horizontal card strips, calendar pickers, and full-section media viewers.
+
+**Ask.** Does a horizontal card strip stop half-clipped between two cards, or does mandatory snapping trap the user from inspecting tall content?
+
+**Moves.** Use `scroll-snap-type: x proximity` (or `mandatory` only for bounded single-screen items), set `scroll-padding` for sticky headers, and ensure keyboard/wheel scrolling advances cleanly.
+
+**Verify.** Test with trackpad inertia, mouse wheel clicks, touch flicks, and keyboard arrows; items should settle cleanly without jarring lockups.
+
+**Adjacent.** Momentum projection, rubber-banding, scroll anchoring, direct manipulation.
+
+### Shared element transitions
+
+**Meaning.** Morphing a continuous visual anchor (such as a thumbnail, card header, or avatar) smoothly between a source view and its destination view to preserve spatial context across navigation.
+
+**Use.** Gallery-to-lightbox views, feed card to article detail, media mini-player to full player, and master-detail drilldowns.
+
+**Ask.** Does clicking a card produce a disorienting hard cut when a brief shared-element morph would immediately explain where the user landed and how to go back?
+
+**Moves.** Keep transitions short (200–350 ms), morph only 1–2 primary shared elements while cross-fading inner content, and honour reduced-motion preferences with an instant fade.
+
+**Verify.** Navigate forward and backward repeatedly, including via browser back gestures; confirm the element returns cleanly to its exact origin without clipping or text distortion.
+
+**Adjacent.** Object constancy, spatial continuity, reduced motion, interruptibility.
+
+### Steering law
+
+**Meaning.** The time required to steer a pointer through a constrained tunnel or narrow corridor grows with corridor length and inversely with corridor width.
+
+**Use.** Cascading dropdown submenus, narrow horizontal scrollbars, multi-level flyout menus, and precision drawing or timeline scrubbing paths.
+
+**Ask.** Must the user thread their cursor carefully down a narrow horizontal hallway to reach a submenu without veering off and losing the menu?
+
+**Moves.** Avoid deep nested hover menus; widen corridors, add directional safe-triangle tolerance, or replace cascading flyouts with click-to-open drilldown panels or flat mega-menus.
+
+**Verify.** Measure error rates when navigating from a parent menu item to the farthest child item at normal pointer speed; users should not accidentally dismiss the menu.
+
+**Adjacent.** Fitts's law, hover intent, hysteresis, hit target size.
